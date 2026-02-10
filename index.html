@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Julio ❤️ Johara</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:'Playfair Display',serif;
+  background:linear-gradient(135deg,#ffe0ec,#ffd1dc);
+}
+
+.container{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:15px;
+}
+
+.card{
+  background:#fff;
+  width:100%;
+  max-width:420px;
+  border-radius:25px;
+  padding:25px 20px;
+  text-align:center;
+  box-shadow:0 15px 40px rgba(0,0,0,.25);
+}
+
+h1{
+  font-family:'Dancing Script',cursive;
+  font-size:42px;
+  color:#b0005b;
+  margin-bottom:10px;
+}
+
+.message{
+  font-size:18px;
+  color:#8b0038;
+  margin-bottom:20px;
+}
+
+.counter{
+  font-size:16px;
+  color:#b0005b;
+  margin-bottom:25px;
+}
+
+.valentine h2{
+  font-family:'Dancing Script',cursive;
+  font-size:34px;
+  color:#b0005b;
+}
+
+.buttons{
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+  margin-top:20px;
+}
+
+button{
+  padding:16px;
+  font-size:20px;
+  border:none;
+  border-radius:40px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+#yesBtn{
+  background:#ff4d88;
+  color:#fff;
+}
+
+#noBtn{
+  background:#ccc;
+  color:#333;
+}
+
+#msg{
+  margin-top:18px;
+  font-size:18px;
+  font-weight:bold;
+  color:#8b0038;
+}
+
+/* OSITOS */
+.bears{
+  display:none;
+  margin-top:25px;
+}
+
+.bears img{
+  width:90px;
+  margin:6px;
+  animation:pop 1s infinite alternate;
+}
+
+@keyframes pop{
+  from{transform:scale(1)}
+  to{transform:scale(1.15)}
+}
+
+/* CORAZONES */
+.heart{
+  position:fixed;
+  top:-10vh;
+  animation:fall 4s linear infinite;
+}
+
+@keyframes fall{
+  to{transform:translateY(110vh)}
+}
+</style>
+</head>
+
+<body>
+
+<audio src="musica.mp3" autoplay loop></audio>
+
+<div class="container">
+  <div class="card">
+
+    <h1>Julio ❤️ Johara</h1>
+
+    <div class="message">
+      A la mujer que llena de mucha felicidad y bendición mi vida,<br>
+      gracias por ser mi esposa y mi apoyo incondicional.<br><br>
+      <strong>Te amo mi niña hermosa 💕</strong>
+    </div>
+
+    <div class="counter">
+      Mi amor por ti empezó desde el 24 de enero de 2014 ❤️<br>
+      <span id="time"></span>
+    </div>
+
+    <div class="valentine">
+      <h2>¿Quieres ser mi Valentine? 💘</h2>
+
+      <div class="buttons">
+        <button id="yesBtn" onclick="sayYes()">Sí 💖</button>
+        <button id="noBtn" onclick="sayNo()">No 🙈</button>
+      </div>
+
+      <div id="msg"></div>
+
+      <div class="bears" id="bears">
+        <img src="osito1.gif">
+        <img src="osito2.gif">
+        <img src="osito3.gif">
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// CONTADOR
+const startDate = new Date("2014-01-24T00:00:00");
+setInterval(()=>{
+  const days = Math.floor((new Date() - startDate)/(1000*60*60*24));
+  document.getElementById("time").innerText = days + " días de amor 💖";
+},1000);
+
+// BOTONES
+let scale = 1;
+function sayNo(){
+  msg.innerText = "¿Estás segura? 🥺";
+  scale += 0.25;
+  yesBtn.style.transform = `scale(${scale})`;
+}
+
+function sayYes(){
+  msg.innerText = "💖 Sabía que dirías que sí 💖";
+  bears.style.display = "block";
+  noBtn.style.display = "none";
+  lluvia();
+}
+
+// LLUVIA
+function lluvia(){
+  setInterval(()=>{
+    const h = document.createElement("div");
+    h.className="heart";
+    h.innerHTML = Math.random() > 0.5 ? "❤" : "🧸";
+    h.style.left = Math.random()*100+"vw";
+    h.style.fontSize = (18+Math.random()*18)+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),4000);
+  },250);
+}
+</script>
+
+</body>
+</html>
